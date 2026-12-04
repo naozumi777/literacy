@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中国語 期末テスト対策ノート（第4課〜第6課）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --indigo: #4f46e5;
+      --teal: #0d9488;
+      --amber: #d97706;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans JP", "Noto Sans SC", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { font-size: 18px; font-weight: 700; color: var(--text); }
+    .nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    .nav-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-btn.active {
+      background: #eef2ff;
+      color: var(--indigo);
+      border-color: #c7d2fe;
+    }
+    .container { max-width: 1120px; margin: 24px auto; padding: 0 20px 64px; }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .seg {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+    }
+    .seg button {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .seg button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .lesson-tag {
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .l4 { color: var(--indigo); }
+    .l5 { color: var(--teal); }
+    .l6 { color: var(--amber); }
+    .tok {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin: 2px;
+      font-size: 19px;
+      font-weight: 600;
+      font-family: "Noto Sans SC", sans-serif;
+    }
+    .tok-subject { background: #e0f2fe; color: #0369a1; }
+    .tok-verb { background: #ffe4e6; color: #be123c; }
+    .tok-object { background: #d1fae5; color: #047857; }
+    .tok-particle { background: #ede9fe; color: #6d28d9; }
+    .tok-time { background: #fef3c7; color: #b45309; }
+    .tok-normal { background: transparent; color: var(--text); padding: 2px 0; }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; margin-bottom: 14px; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #ffffff;
+    }
+    .input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      margin-top: 8px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { font-size: 12px; color: var(--muted); background: #f8fafc; }
+    .sc { font-family: "Noto Sans SC", sans-serif; font-size: 18px; font-weight: 700; }
+    .ok { color: #047857; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 10px 12px; border-radius: 8px; margin-top: 10px; }
+    .ng { color: #be123c; background: #fff1f2; border: 1px solid #fecdd3; padding: 10px 12px; border-radius: 8px; margin-top: 10px; }
+    .caution { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; padding: 10px 12px; border-radius: 8px; font-size: 13px; margin-top: 10px; }
+    canvas { border: 1px solid #cbd5e1; border-radius: 10px; background: #ffffff; touch-action: none; cursor: crosshair; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">中国語 期末テスト対策（第4課〜第6課）</div>
+      <nav class="nav" id="mainNav">
+        <button class="nav-btn active" data-tab="notes">まとめノート</button>
+        <button class="nav-btn" data-tab="vocab">単語・テスト</button>
+        <button class="nav-btn" data-tab="slides">スライド問題</button>
+        <button class="nav-btn" data-tab="intro">自己紹介音声</button>
+        <button class="nav-btn" data-tab="tasks">タスク問題</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="filter-bar">
+      <div class="seg" id="lessonFilter">
+        <button class="active" data-lesson="all">すべて</button>
+        <button data-lesson="4">第4課</button>
+        <button data-lesson="5">第5課</button>
+        <button data-lesson="6">第6課</button>
+      </div>
+      <div id="statusText" style="font-size: 13px; color: #475569;"></div>
+    </div>
+    <div id="viewRoot"></div>
+  </main>
+
+  <script>
+    const DATA = {"notes":[{"lesson":4,"title":"第4課 まとめノート","subtitle":"所有・存在「有 / 没有」・家族・量詞と数","keyTakeaway":"「有（持っている・ある）」の否定は必ず「没有（méiyǒu）」！数量を表すときは「数詞＋量詞＋名詞」の順番になります。","grammarPoints":[{"id":"l4-g1","title":"所有・家族を表す「有 / 没有」","pattern":"主語 ＋ 有 / 没有 ＋ 目的語","explanation":"「〜を持っている」「（家族などが）いる」を表す重要構文です。否定は「不有」ではなく必ず「没有」を使います（会話では「有」を省略して「没」だけになることもあります）。","caution":"「不有」は絶対にNG！疑問文は「有没有〜？」または「〜吗？」で作ります。","exampleTokens":[{"text":"我","pinyin":"Wǒ","role":"subject"},{"text":"有","pinyin":"yǒu","role":"verb"},{"text":"两个","pinyin":"liǎng gè","role":"time"},{"text":"姐姐","pinyin":"jiějie","role":"object"},{"text":"。","role":"normal"}],"examplePinyin":"Wǒ yǒu liǎng gè jiějie.","exampleJapanese":"私には姉が2人います。"},{"id":"l4-g2","title":"「二 (èr)」と「两 (liǎng)」の使い分け","pattern":"两 ＋ 量詞 ＋ 名詞","explanation":"数字の2を単独や番号・十の位以上で読むときは「二 (èr)」、量詞の前で「2つ・2人・2冊」など個数を数えるときは「两 (liǎng)」を使います。","caution":"「两个 (liǎng gè)」「两口人 (liǎng kǒu rén)」のように量詞の前は「两」にします。","exampleTokens":[{"text":"他","pinyin":"Tā","role":"subject"},{"text":"没有","pinyin":"méiyǒu","role":"verb"},{"text":"两本","pinyin":"liǎng běn","role":"time"},{"text":"词典","pinyin":"cídiǎn","role":"object"},{"text":"。","role":"normal"}],"examplePinyin":"Tā méiyǒu liǎng běn cídiǎn.","exampleJapanese":"彼は辞書を2冊持っていません。"},{"id":"l4-g3","title":"数を尋ねる「几 (jǐ)」と「多少 (duōshao)」","pattern":"主語 ＋ 有 ＋ 几 / 多少 ＋ (量詞) ＋ 名詞？","explanation":"1〜10くらいの少ない数を聞くときは「几（＋量詞）」、10以上も含めて広く数を聞くときは「多少（量詞は省略可）」を使います。","caution":"家族の人数を聞く定番フレーズ「你家有几口人？」は頻出です！","exampleTokens":[{"text":"你家","pinyin":"Nǐ jiā","role":"subject"},{"text":"有","pinyin":"yǒu","role":"verb"},{"text":"几口","pinyin":"jǐ kǒu","role":"particle"},{"text":"人","pinyin":"rén","role":"object"},{"text":"？","role":"normal"}],"examplePinyin":"Nǐ jiā yǒu jǐ kǒu rén?","exampleJapanese":"あなたの家族は何人ですか？"}]},{"lesson":5,"title":"第5課 まとめノート","subtitle":"時刻・曜日・場所「在」と移動「去」","keyTakeaway":"中国語の語順は「主語 ＋ 時間 ＋ 在 ＋ 場所 ＋ 動詞 ＋ 目的語」。時間と場所が動詞の前に来るのが最大のポイントです！","grammarPoints":[{"id":"l5-g1","title":"動作の場所を表す「在 (zài)」の語順","pattern":"主語 ＋ (時間) ＋ 在 ＋ 場所 ＋ 動詞 ＋ 目的語","explanation":"「〜で…する」という動作の場所を表す「在＋場所」は、日本語と同じく動詞の前に置きます。時間も動詞の前に置きます。","caution":"「我在学习在图书馆」のように動詞の後ろに「在〜」を置かないように注意！","exampleTokens":[{"text":"我","pinyin":"Wǒ","role":"subject"},{"text":"明天","pinyin":"míngtiān","role":"time"},{"text":"在图书馆","pinyin":"zài túshūguǎn","role":"particle"},{"text":"学习","pinyin":"xuéxí","role":"verb"},{"text":"汉语","pinyin":"Hànyǔ","role":"object"},{"text":"。","role":"normal"}],"examplePinyin":"Wǒ míngtiān zài túshūguǎn xuéxí Hànyǔ.","exampleJapanese":"私は明日、図書館で中国語を勉強します。"},{"id":"l5-g2","title":"時刻の表現「点・分・半・差」","pattern":"〜点 〜分 / 〜点半 / 差〜分〜点","explanation":"「〜時」は「点 (diǎn)」、「〜分」は「分 (fēn)」、「30分」は「半 (bàn)」、「〜時〜分前」は「差＋分＋〜点」で表します。","caution":"2時は「两点 (liǎng diǎn)」！ここでも「二」ではなく「两」を使います。","exampleTokens":[{"text":"现在","pinyin":"Xiànzài","role":"time"},{"text":"是","pinyin":"shì","role":"verb"},{"text":"八点半","pinyin":"bā diǎn bàn","role":"object"},{"text":"。","role":"normal"}],"examplePinyin":"Xiànzài shì bā diǎn bàn.","exampleJapanese":"今は8時半です。"},{"id":"l5-g3","title":"移動と目的「去 ＋ 場所 ＋ 動詞」","pattern":"主語 ＋ (時間) ＋ 去 ＋ 場所 ＋ 動詞","explanation":"「〜へ行って…する（〜しに行く）」を表す連動文です。「去＋場所」のすぐ後ろに目的となる動詞を続けます。","caution":"「去＋場所」の語順に慣れよう。「我去食堂吃饭（食堂へご飯を食べに行く）」。","exampleTokens":[{"text":"我们","pinyin":"Wǒmen","role":"subject"},{"text":"下午","pinyin":"xiàwǔ","role":"time"},{"text":"去","pinyin":"qù","role":"verb"},{"text":"学校","pinyin":"xuéxiào","role":"object"},{"text":"上课","pinyin":"shàngkè","role":"particle"},{"text":"。","role":"normal"}],"examplePinyin":"Wǒmen xiàwǔ qù xuéxiào shàngkè.","exampleJapanese":"私たちは午後、学校へ授業を受けに行きます。"}]},{"lesson":6,"title":"第6課 まとめノート","subtitle":"願望「想 / 要」・買い物「多少钱」・助動詞「会 / 能」","keyTakeaway":"「想＋動詞（〜したい）」「多少钱？（いくらですか？）」、そして技能の「会」と状況の「能」の区別がテストの山場です。","grammarPoints":[{"id":"l6-g1","title":"願望・予定を表す「想 (xiǎng)」と「要 (yào)」","pattern":"主語 ＋ 想 / 要 ＋ 動詞 ＋ 目的語","explanation":"「想」は「〜したい（希望・思い）」、「要」は「〜するつもりだ・〜が欲しい（強い意志・注文）」を表します。店での注文は「我要〜」が自然です。","caution":"「要」の否定（〜したくない・不要）は「不想」や「不要（〜してはいけない）」で意味が変わるので注意！","exampleTokens":[{"text":"我","pinyin":"Wǒ","role":"subject"},{"text":"想","pinyin":"xiǎng","role":"particle"},{"text":"买","pinyin":"mǎi","role":"verb"},{"text":"一杯咖啡","pinyin":"yì bēi kāfēi","role":"object"},{"text":"。","role":"normal"}],"examplePinyin":"Wǒ xiǎng mǎi yì bēi kāfēi.","exampleJapanese":"私はコーヒーを1杯買いたいです。"},{"id":"l6-g2","title":"値段を尋ねる「多少钱？」と通貨単位","pattern":"名詞 ＋ 多少钱？ ／ 一共 ＋ 多少钱？","explanation":"値段を尋ねるときは「多少钱 (duōshao qián)？」を使います。通貨単位は「元 (yuán) / 块 (kuài)」「角 (jiǎo) / 毛 (máo)」「分 (fēn)」です。","caution":"会話では「块」「毛」がよく使われます。「一共 (yígòng)」は「全部で・合計で」の意味。","exampleTokens":[{"text":"这个","pinyin":"Zhège","role":"subject"},{"text":"一共","pinyin":"yígòng","role":"time"},{"text":"多少钱","pinyin":"duōshao qián","role":"particle"},{"text":"？","role":"normal"}],"examplePinyin":"Zhège yígòng duōshao qián?","exampleJapanese":"これは全部でいくらですか？"},{"id":"l6-g3","title":"能力の「会 (huì)」と可能の「能 (néng)」","pattern":"主語 ＋ 会 / 能 ＋ 動詞 ＋ 目的語","explanation":"「会」は練習・学習によって身につけた技能（中国語を話せる、泳げるなど）、「能」は条件や状況が整っていてできること（今日来られる、飲めるなど）を表します。","caution":"「私は中国語を話せます」は技能なので「我会说汉语」を使います。","exampleTokens":[{"text":"我","pinyin":"Wǒ","role":"subject"},{"text":"会","pinyin":"huì","role":"particle"},{"text":"说","pinyin":"shuō","role":"verb"},{"text":"一点儿汉语","pinyin":"yìdiǎnr Hànyǔ","role":"object"},{"text":"。","role":"normal"}],"examplePinyin":"Wǒ huì shuō yìdiǎnr Hànyǔ.","exampleJapanese":"私は少し中国語を話すことができます。"}]}],"vocab":[{"id":"v4-1","lesson":4,"hanzi":"家","pinyin":"jiā","partOfSpeech":"名詞","japanese":"家、家族","example":"我家有四口人。"},{"id":"v4-2","lesson":4,"hanzi":"有","pinyin":"yǒu","partOfSpeech":"動詞","japanese":"持っている、ある、いる","example":"我有哥哥。"},{"id":"v4-3","lesson":4,"hanzi":"没有","pinyin":"méiyǒu","partOfSpeech":"動詞","japanese":"持っていない、ない、いない","example":"我没有妹妹。"},{"id":"v4-4","lesson":4,"hanzi":"两","pinyin":"liǎng","partOfSpeech":"数詞","japanese":"2（量詞の前で使う）","example":"两个苹果"},{"id":"v4-5","lesson":4,"hanzi":"个","pinyin":"gè","partOfSpeech":"量詞","japanese":"〜個、〜人（汎用）","example":"一个朋友"},{"id":"v4-6","lesson":4,"hanzi":"口","pinyin":"kǒu","partOfSpeech":"量詞","japanese":"〜人（家族の人数）","example":"三口人"},{"id":"v4-7","lesson":4,"hanzi":"几","pinyin":"jǐ","partOfSpeech":"疑問詞","japanese":"いくつ、何（10未満の目安）","example":"你有几本书？"},{"id":"v4-8","lesson":4,"hanzi":"爸爸","pinyin":"bàba","partOfSpeech":"名詞","japanese":"お父さん","example":"我爸爸是老师。"},{"id":"v4-9","lesson":4,"hanzi":"妈妈","pinyin":"māma","partOfSpeech":"名詞","japanese":"お母さん","example":"我妈妈喜欢喝茶。"},{"id":"v4-10","lesson":4,"hanzi":"岁","pinyin":"suì","partOfSpeech":"量詞","japanese":"〜歳","example":"今年二十岁。"},{"id":"v5-1","lesson":5,"hanzi":"现在","pinyin":"xiànzài","partOfSpeech":"名詞","japanese":"今、現在","example":"现在几点？"},{"id":"v5-2","lesson":5,"hanzi":"点","pinyin":"diǎn","partOfSpeech":"量詞","japanese":"〜時","example":"九点上课。"},{"id":"v5-3","lesson":5,"hanzi":"半","pinyin":"bàn","partOfSpeech":"数詞","japanese":"半、30分","example":"七点半起床。"},{"id":"v5-4","lesson":5,"hanzi":"今天","pinyin":"jīntiān","partOfSpeech":"名詞","japanese":"今日","example":"今天星期几？"},{"id":"v5-5","lesson":5,"hanzi":"明天","pinyin":"míngtiān","partOfSpeech":"名詞","japanese":"明日","example":"明天见！"},{"id":"v5-6","lesson":5,"hanzi":"星期","pinyin":"xīngqī","partOfSpeech":"名詞","japanese":"曜日、週","example":"今天星期三。"},{"id":"v5-7","lesson":5,"hanzi":"在","pinyin":"zài","partOfSpeech":"介詞/動詞","japanese":"〜で（場所）、〜にいる","example":"我在教室学习。"},{"id":"v5-8","lesson":5,"hanzi":"去","pinyin":"qù","partOfSpeech":"動詞","japanese":"行く","example":"我去图书馆。"},{"id":"v5-9","lesson":5,"hanzi":"图书馆","pinyin":"túshūguǎn","partOfSpeech":"名詞","japanese":"図書館","example":"图书馆很大。"},{"id":"v5-10","lesson":5,"hanzi":"学习","pinyin":"xuéxí","partOfSpeech":"動詞","japanese":"勉強する、学ぶ","example":"我学习汉语。"},{"id":"v6-1","lesson":6,"hanzi":"想","pinyin":"xiǎng","partOfSpeech":"助動詞","japanese":"〜したい、〜と思う","example":"我想喝茶。"},{"id":"v6-2","lesson":6,"hanzi":"要","pinyin":"yào","partOfSpeech":"助動詞/動詞","japanese":"〜が欲しい、〜するつもりだ","example":"我要一杯水。"},{"id":"v6-3","lesson":6,"hanzi":"买","pinyin":"mǎi","partOfSpeech":"動詞","japanese":"買う","example":"我想买词典。"},{"id":"v6-4","lesson":6,"hanzi":"多少钱","pinyin":"duōshao qián","partOfSpeech":"疑問詞","japanese":"いくら（値段）","example":"苹果多少钱？"},{"id":"v6-5","lesson":6,"hanzi":"块","pinyin":"kuài","partOfSpeech":"量詞","japanese":"〜元（口語のお金の単位）","example":"五块钱"},{"id":"v6-6","lesson":6,"hanzi":"一共","pinyin":"yígòng","partOfSpeech":"副詞","japanese":"全部で、合計で","example":"一共二十块。"},{"id":"v6-7","lesson":6,"hanzi":"喝","pinyin":"hē","partOfSpeech":"動詞","japanese":"飲む","example":"你喝什么？"},{"id":"v6-8","lesson":6,"hanzi":"咖啡","pinyin":"kāfēi","partOfSpeech":"名詞","japanese":"コーヒー","example":"一杯热咖啡"},{"id":"v6-9","lesson":6,"hanzi":"会","pinyin":"huì","partOfSpeech":"助動詞","japanese":"〜できる（習得した技能）","example":"我会说中文。"},{"id":"v6-10","lesson":6,"hanzi":"能","pinyin":"néng","partOfSpeech":"助動詞","japanese":"〜できる（状況・条件）","example":"今天我能去。"}],"slideQuestions":[{"id":"sq4-1","lesson":4,"type":"choice","prompt":"空欄に入る正しい否定語を選びなさい。「我（　　）哥哥。」（私には兄がいません）","options":["不有","没有","不是","没在"],"answer":"没有","explanation":"動詞「有」の否定は必ず「没有 (méiyǒu)」を使います。「不有」は誤りです。"},{"id":"sq4-2","lesson":4,"type":"fill","prompt":"「私には中国人の友達が2人います。」の空欄を漢字で埋めなさい。","subPrompt":"我有（　　）个中国朋友。","answer":"两","acceptedAnswers":["两","兩"],"pinyinHint":"liǎng","explanation":"量詞「个」の前に2を置くときは「二」ではなく「两 (liǎng)」を使います。"},{"id":"sq4-3","lesson":4,"type":"order","prompt":"語順整序：正しい中国語の文になるように並べ替えなさい。（あなたの家族は何人ですか？）","wordTiles":["人？","有","你家","几口"],"answer":"你家 有 几口 人？","acceptedAnswers":["你家有几口人？","你家有几口人"],"explanation":"「主語（你家）＋ 動詞（有）＋ 疑問詞・量詞（几口）＋ 名詞（人）？」の語順です。"},{"id":"sq4-4","lesson":4,"type":"translate","prompt":"次の日本語を中国語（漢字またはピンイン）に訳しなさい：「私は辞書を1冊持っています。」","answer":"我有一本词典。","acceptedAnswers":["我有一本词典","我有一本词典。","wo you yi ben cidian","wǒ yǒu yì běn cídiǎn"],"pinyinHint":"Wǒ yǒu yì běn cídiǎn.","explanation":"本や辞書の量詞は「本 (běn)」を使います。「我有一本词典。」が正解です。"},{"id":"sq5-1","lesson":5,"type":"order","prompt":"語順整序：「私は明日、図書館で中国語を勉強します。」となるように並べ替えなさい。","wordTiles":["汉语。","在图书馆","我","学习","明天"],"answer":"我 明天 在图书馆 学习 汉语。","acceptedAnswers":["我明天在图书馆学习汉语。","我明天在图书馆学习汉语"],"explanation":"基本語順は「主語（我）＋ 時間（明天）＋ 在＋場所（在图书馆）＋ 動詞（学习）＋ 目的語（汉语）」です。"},{"id":"sq5-2","lesson":5,"type":"choice","prompt":"「今は2時半です」を表す正しい中国語を選びなさい。","options":["现在是二点半。","现在是两点半。","现在是两点三十分。","现在是半两点。"],"answer":"现在是两点半。","explanation":"時刻の2時は「两点 (liǎng diǎn)」と言い、30分は「半 (bàn)」を使います。"},{"id":"sq5-3","lesson":5,"type":"fill","prompt":"「今日は水曜日です」の空欄を埋めなさい。","subPrompt":"今天星期（　　）。","answer":"三","acceptedAnswers":["三"],"pinyinHint":"sān","explanation":"曜日は月曜から順に 星期一・二・三・四・五・六・天（日）となるため、水曜日は「星期三」です。"},{"id":"sq5-4","lesson":5,"type":"choice","prompt":"「私は食堂へご飯を食べに行きます」として正しい文はどれか。","options":["我吃饭去食堂。","我去食堂吃饭。","我在食堂去吃饭。","我去吃饭食堂。"],"answer":"我去食堂吃饭。","explanation":"「去 ＋ 場所 ＋ 動詞（目的）」の連動文を使います。"},{"id":"sq6-1","lesson":6,"type":"choice","prompt":"店員に「このコーヒーはいくらですか？」と尋ねるときの正しい表現を選びなさい。","options":["这杯咖啡几钱？","这杯咖啡多少钱？","这杯咖啡什么钱？","多少钱这杯咖啡？"],"answer":"这杯咖啡多少钱？","explanation":"値段を尋ねる疑問詞は「多少钱 (duōshao qián)」で、文末（述語位置）に置きます。"},{"id":"sq6-2","lesson":6,"type":"fill","prompt":"「私は中国語を話すことができます（習得した技能）」の空欄を埋めなさい。","subPrompt":"我（　　）说汉语。","answer":"会","acceptedAnswers":["会","會"],"pinyinHint":"huì","explanation":"言語など学習して習得した技能を表す助動詞は「会 (huì)」を使います。"},{"id":"sq6-3","lesson":6,"type":"order","prompt":"語順整序：「私はりんごを3つ買いたいです。」","wordTiles":["苹果。","买","我","三个","想"],"answer":"我 想 买 三个 苹果。","acceptedAnswers":["我想买三个苹果。","我想买三个苹果"],"explanation":"「主語（我）＋ 助動詞（想）＋ 動詞（买）＋ 数量・名詞（三个苹果）」の順になります。"},{"id":"sq6-4","lesson":6,"type":"translate","prompt":"次の中国語を日本語（または意味が通る訳）にしなさい：「一共二十五块钱。」","answer":"全部で25元です。","acceptedAnswers":["全部で25元です","全部で25元です。","合計で25元です","全部で二十五元です"],"pinyinHint":"Yígòng èrshíwǔ kuài qián.","explanation":"「一共」は全部で・合計で、「块」は人民元の単位「元」の口語表現です。"}],"selfIntro":[{"id":"si-1","hanzi":"大家好！","pinyin":"Dàjiā hǎo!","japanese":"みなさん、こんにちは！"},{"id":"si-2","hanzi":"我叫田中太郎，我是日本人。","pinyin":"Wǒ jiào Tiánzhōng Tàiláng, wǒ shì Rìběnrén.","japanese":"私は田中太郎と言います。日本人です。"},{"id":"si-3","hanzi":"我在大学学习计算机。","pinyin":"Wǒ zài dàxué xuéxí jìsuànjī.","japanese":"私は大学でコンピュータを学んでいます。"},{"id":"si-4","hanzi":"我家有四口人：爸爸、妈妈、妹妹和我。","pinyin":"Wǒ jiā yǒu sì kǒu rén: bàba, māma, mèimei hé wǒ.","japanese":"私の家族は4人です：父、母、妹、そして私です。"},{"id":"si-5","hanzi":"我的爱好是听音乐和看电影。请多关照！","pinyin":"Wǒ de àihào shì tīng yīnyuè hé kàn diànyǐng. Qǐng duō guānzhào!","japanese":"私の趣味は音楽を聴くことと映画を見ることです。よろしくお願いします！"}],"tasks":[{"id":"task-4","lesson":4,"title":"タスク4：クラスメイトに家族や持ち物をインタビューしよう","situation":"授業のペアワークで、相手の家族構成ときょうだいの有無を質問し、自分のことも答えるタスクです。","goal":"「有 / 没有」「几口人」「量詞（个・口）」を使ってQ\u0026Aを完成させる","dialoguePrompt":[{"speaker":"A","hanzi":"你家有几口人？","pinyin":"Nǐ jiā yǒu jǐ kǒu rén?","japanese":"家族は何人ですか？"},{"speaker":"B","hanzi":"我家有四口人。","pinyin":"Wǒ jiā yǒu sì kǒu rén.","japanese":"私の家族は4人です。"}],"steps":[{"id":"task-4-s1","label":"質問を作る","question":"相手に「お兄さんかお姉さんはいますか？」と中国語で聞いてみましょう。","placeholder":"例：你有哥哥或者姐姐吗？ / 你有没有哥哥和姐姐？","modelAnswer":"你有哥哥和姐姐吗？","modelPinyin":"Nǐ yǒu gēge hé jiějie ma?","hint":"「有 ＋ 名詞 ＋ 吗？」または「有没有〜？」を使います。"},{"id":"task-4-s2","label":"否定で答える","question":"「私は兄がいませんが、妹が2人います。」と答えてみましょう。","placeholder":"例：我没有哥哥，有两个妹妹。","modelAnswer":"我没有哥哥，有两个妹妹。","modelPinyin":"Wǒ méiyǒu gēge, yǒu liǎng gè mèimei.","hint":"「没有」と、2人を表す「两个」の組み合わせに注意！"}]},{"id":"task-5","lesson":5,"title":"タスク5：明日の予定を友達に伝えよう","situation":"放課後の予定を合わせるため、明日何時にどこへ行って何をするかを伝えるタスクです。","goal":"「時間 ＋ 去 ＋ 場所 ＋ 動詞」「在 ＋ 場所 ＋ 動詞」を正しい語順で組み立てる","dialoguePrompt":[{"speaker":"A","hanzi":"你明天下午去哪儿？","pinyin":"Nǐ míngtiān xiàwǔ qù nǎr?","japanese":"明日の午後どこへ行きますか？"},{"speaker":"B","hanzi":"我两点半去图书馆。","pinyin":"Wǒ liǎng diǎn bàn qù túshūguǎn.","japanese":"2時半に図書館へ行きます。"}],"steps":[{"id":"task-5-s1","label":"予定を伝える","question":"「私は明日9時に学校へ行って授業を受けます。」を中国語で書いてみましょう。","placeholder":"例：我明天九点去学校上课。","modelAnswer":"我明天九点去学校上课。","modelPinyin":"Wǒ míngtiān jiǔ diǎn qù xuéxiào shàngkè.","hint":"主語 → 日付・時刻(明天九点) → 去学校 → 目的(上课)"},{"id":"task-5-s2","label":"場所を説明する","question":"「私は午後、図書館で中国語を勉強します。」を中国語で書いてみましょう。","placeholder":"例：我下午在图书馆学习汉语。","modelAnswer":"我下午在图书馆学习汉语。","modelPinyin":"Wǒ xiàwǔ zài túshūguǎn xuéxí Hànyǔ.","hint":"「在図書館」を動詞「学习」の前に置きます。"}]},{"id":"task-6","lesson":6,"title":"タスク6：カフェ・売店で注文と会計をしよう","situation":"北京のカフェで飲み物を注文し、合計金額を尋ねて支払いをするロールプレイタスクです。","goal":"「我要 / 我想买」「多少钱」「一共〜块」を使って会話を成立させる","dialoguePrompt":[{"speaker":"店員","hanzi":"请问，您喝点儿什么？","pinyin":"Qǐngwèn, nín hē diǎnr shénme?","japanese":"いらっしゃいませ、何になさいますか？"},{"speaker":"客","hanzi":"我要一杯热咖啡。","pinyin":"Wǒ yào yì bēi rè kāfēi.","japanese":"ホットコーヒーを1杯ください。"}],"steps":[{"id":"task-6-s1","label":"注文する","question":"「私はお茶を2杯買いたいです。」を中国語で注文してみましょう。","placeholder":"例：我想买两杯茶。 / 我要两杯茶。","modelAnswer":"我想买两杯茶。","modelPinyin":"Wǒ xiǎng mǎi liǎng bēi chá.","hint":"コップ1杯・2杯の量詞は「杯 (bēi)」、2は「两」です。"},{"id":"task-6-s2","label":"会計を聞く","question":"「すみません、全部でいくらですか？」と店員に聞いてみましょう。","placeholder":"例：请问，一共多少钱？","modelAnswer":"请问，一共多少钱？","modelPinyin":"Qǐngwèn, yígòng duōshao qián?","hint":"「请问（すみませんが）＋ 一共（全部で）＋ 多少钱？」"}]}]};
+    let activeTab = 'notes';
+    let activeLesson = 'all';
+    let vocabMode = 'list';
+    let vocabIdx = 0;
+    let slideAnswers = {};
+
+    function speakZh(text, rate) {
+      if (!('speechSynthesis' in window)) {
+        alert('このブラウザは音声読み上げに対応していません。');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-CN';
+      u.rate = rate || 0.9;
+      window.speechSynthesis.speak(u);
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function norm(s) {
+      const m = {'ā':'a','á':'a','ǎ':'a','à':'a','ē':'e','é':'e','ě':'e','è':'e','ī':'i','í':'i','ǐ':'i','ì':'i','ō':'o','ó':'o','ǒ':'o','ò':'o','ū':'u','ú':'u','ǔ':'u','ù':'u','ǖ':'v','ǘ':'v','ǚ':'v','ǜ':'v','ü':'v'};
+      return String(s||'').trim().toLowerCase().replace(/[。、，！？.,!?\s　'’"]/g,'').split('').map(c=>m[c]||c).join('').replace(/[1-5]/g,'');
+    }
+
+    function filterByLesson(arr) {
+      return activeLesson === 'all' ? arr : arr.filter(x => String(x.lesson) === String(activeLesson));
+    }
+
+    function renderNotes() {
+      const notes = filterByLesson(DATA.notes);
+      let html = '<div class="legend">'
+        + '<span class="tok tok-subject" style="font-size:12px">主語</span>'
+        + '<span class="tok tok-time" style="font-size:12px">時間・数</span>'
+        + '<span class="tok tok-particle" style="font-size:12px">場所・助動詞・疑問</span>'
+        + '<span class="tok tok-verb" style="font-size:12px">動詞・述語</span>'
+        + '<span class="tok tok-object" style="font-size:12px">目的語</span>'
+        + '</div>';
+      notes.forEach(n => {
+        const cls = n.lesson === 4 ? 'l4' : n.lesson === 5 ? 'l5' : 'l6';
+        html += '<section class="card">'
+          + '<div class="lesson-tag ' + cls + '">第' + n.lesson + '課 · ' + esc(n.subtitle) + '</div>'
+          + '<h2 style="margin:0 0 8px">' + esc(n.title) + '</h2>'
+          + '<p style="margin:0 0 16px;color:#334155">' + esc(n.keyTakeaway) + '</p>';
+        n.grammarPoints.forEach(g => {
+          const fullText = g.exampleTokens.map(t => t.text).join('');
+          html += '<div style="border-top:1px solid #e2e8f0;padding-top:14px;margin-top:14px">'
+            + '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">'
+            + '<strong style="font-size:16px">' + esc(g.title) + '</strong>'
+            + '<code style="background:#f1f5f9;padding:4px 8px;border-radius:6px;font-size:13px">' + esc(g.pattern) + '</code>'
+            + '</div>'
+            + '<p style="margin:8px 0;font-size:14px;color:#334155">' + esc(g.explanation) + '</p>'
+            + '<div style="background:#f8fafc;padding:12px;border-radius:8px;border:1px solid #e2e8f0">'
+            + '<div>' + g.exampleTokens.map(t => '<span class="tok tok-' + t.role + '">' + esc(t.text) + '</span>').join('') + '</div>'
+            + '<div style="font-size:13px;color:#475569;margin-top:4px">' + esc(g.examplePinyin) + ' / ' + esc(g.exampleJapanese) + '</div>'
+            + '<button class="btn" style="margin-top:8px" onclick="speakZh(' + JSON.stringify(fullText) + ')">🔊 例文を読み上げ</button>'
+            + '</div>'
+            + (g.caution ? '<div class="caution"><strong>テスト注意:</strong> ' + esc(g.caution) + '</div>' : '')
+            + '</div>';
+        });
+        html += '</section>';
+      });
+      return html;
+    }
+
+    function renderVocab() {
+      const list = filterByLesson(DATA.vocab);
+      let html = '<div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">'
+        + '<button class="btn ' + (vocabMode==='list'?'btn-primary':'') + '" onclick="vocabMode=\'list\';render()">単語一覧</button>'
+        + '<button class="btn ' + (vocabMode==='write'?'btn-primary':'') + '" onclick="vocabMode=\'write\';vocabIdx=0;render()">記述テスト（書く練習）</button>'
+        + '<button class="btn ' + (vocabMode==='pad'?'btn-primary':'') + '" onclick="vocabMode=\'pad\';render()">漢字手書きパッド</button>'
+        + '</div>';
+
+      if (vocabMode === 'list') {
+        html += '<div class="card table-wrap"><table><thead><tr><th>課</th><th>漢字</th><th>ピンイン</th><th>品詞</th><th>日本語訳</th><th>音声</th></tr></thead><tbody>';
+        list.forEach(v => {
+          html += '<tr><td>第' + v.lesson + '課</td><td class="sc">' + esc(v.hanzi) + '</td><td><strong>' + esc(v.pinyin) + '</strong></td><td>' + esc(v.partOfSpeech) + '</td><td>' + esc(v.japanese) + '</td>'
+            + '<td><button class="btn" onclick="speakZh(' + JSON.stringify(v.hanzi) + ')">🔊</button></td></tr>';
+        });
+        html += '</tbody></table></div>';
+      } else if (vocabMode === 'write') {
+        const item = list[vocabIdx % list.length];
+        html += '<div class="card">'
+          + '<div style="font-size:13px;color:#64748b">第' + item.lesson + '課 · 問題 ' + ((vocabIdx % list.length) + 1) + ' / ' + list.length + '</div>'
+          + '<h3 style="font-size:22px;margin:8px 0">' + esc(item.japanese) + '</h3>'
+          + '<p style="font-size:13px;color:#475569">ピンイン（声調なしでもOK）または漢字を入力してください。</p>'
+          + '<input id="vocabInput" class="input" placeholder="例: ' + esc(norm(item.pinyin)) + '" />'
+          + '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">'
+          + '<button class="btn btn-primary" onclick="checkVocab()">答え合わせ</button>'
+          + '<button class="btn" onclick="speakZh(' + JSON.stringify(item.hanzi) + ')">🔊 ヒント音声</button>'
+          + '<button class="btn" onclick="vocabIdx=(vocabIdx+1)%' + list.length + ';render()">次の単語へ</button>'
+          + '</div><div id="vocabFeedback"></div></div>';
+      } else {
+        const item = list[vocabIdx % list.length];
+        html += '<div class="card">'
+          + '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">'
+          + '<div><span style="font-size:13px;color:#64748b">第' + item.lesson + '課 · お手本</span>'
+          + '<div class="sc" style="font-size:32px">' + esc(item.hanzi) + ' <span style="font-size:16px;color:#475569">' + esc(item.pinyin) + '（' + esc(item.japanese) + '）</span></div></div>'
+          + '<div style="display:flex;gap:8px"><button class="btn" onclick="speakZh(' + JSON.stringify(item.hanzi) + ')">🔊</button>'
+          + '<button class="btn" onclick="clearPad()">消す</button>'
+          + '<button class="btn btn-primary" onclick="vocabIdx=(vocabIdx+1)%' + list.length + ';render()">次の漢字</button></div></div>'
+          + '<div style="margin-top:16px"><canvas id="padCanvas" width="320" height="320"></canvas></div></div>';
+      }
+      return html;
+    }
+
+    function checkVocab() {
+      const list = filterByLesson(DATA.vocab);
+      const item = list[vocabIdx % list.length];
+      const val = document.getElementById('vocabInput').value;
+      const ok = norm(val) === norm(item.pinyin) || norm(val) === norm(item.hanzi);
+      document.getElementById('vocabFeedback').innerHTML = ok
+        ? '<div class="ok">正解！ ' + esc(item.hanzi) + '（' + esc(item.pinyin) + '）</div>'
+        : '<div class="ng">惜しい！ 正解は「' + esc(item.hanzi) + ' / ' + esc(item.pinyin) + '」です。</div>';
+    }
+
+    function initPad() {
+      const canvas = document.getElementById('padCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      function drawGrid() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.setLineDash([5, 5]);
+        ctx.beginPath();
+        ctx.moveTo(160, 0); ctx.lineTo(160, 320);
+        ctx.moveTo(0, 160); ctx.lineTo(320, 160);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      drawGrid();
+      window.clearPad = drawGrid;
+      let drawing = false;
+      function pos(e) {
+        const r = canvas.getBoundingClientRect();
+        const t = e.touches ? e.touches[0] : e;
+        return { x: t.clientX - r.left, y: t.clientY - r.top };
+      }
+      canvas.onpointerdown = e => { drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+      canvas.onpointermove = e => { if (!drawing) return; const p = pos(e); ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.lineTo(p.x, p.y); ctx.stroke(); };
+      window.onpointerup = () => { drawing = false; };
+    }
+
+    function renderSlides() {
+      const list = filterByLesson(DATA.slideQuestions);
+      let html = '';
+      list.forEach((q, idx) => {
+        const res = slideAnswers[q.id];
+        html += '<div class="card">'
+          + '<div class="lesson-tag l' + q.lesson + '">第' + q.lesson + '課 スライド問題 ' + (idx + 1) + '</div>'
+          + '<div style="font-weight:700;margin-bottom:6px">' + esc(q.prompt) + '</div>'
+          + (q.subPrompt ? '<div class="sc" style="margin-bottom:10px">' + esc(q.subPrompt) + '</div>' : '');
+        if (q.options) {
+          html += '<div style="display:flex;flex-wrap:wrap;gap:8px">'
+            + q.options.map(opt => '<button class="btn" onclick="gradeSlide(' + JSON.stringify(q.id) + ',' + JSON.stringify(opt) + ')">' + esc(opt) + '</button>').join('')
+            + '</div>';
+        } else {
+          if (q.wordTiles) {
+            html += '<div style="margin-bottom:8px;font-size:13px;color:#475569">語群: ' + q.wordTiles.map(w => '<span style="background:#f1f5f9;padding:3px 8px;border-radius:6px;margin-right:4px">' + esc(w) + '</span>').join('') + '</div>';
+          }
+          html += '<input id="sq-' + esc(q.id) + '" class="input" placeholder="答えを入力してください" />'
+            + '<button class="btn btn-primary" style="margin-top:8px" onclick="gradeSlideInput(' + JSON.stringify(q.id) + ')">解答する</button>';
+        }
+        if (res) {
+          html += '<div class="' + (res.ok ? 'ok' : 'ng') + '">'
+            + (res.ok ? '正解！ ' : '不正解（正解: ' + esc(q.answer) + '） ')
+            + '<div style="font-size:13px;margin-top:4px">' + esc(q.explanation) + '</div></div>';
+        }
+        html += '</div>';
+      });
+      return html;
+    }
+
+    function gradeSlide(id, val) {
+      const q = DATA.slideQuestions.find(x => x.id === id);
+      const targets = [q.answer].concat(q.acceptedAnswers || []);
+      const ok = targets.some(t => norm(t) === norm(val));
+      slideAnswers[id] = { ok, val };
+      render();
+    }
+    function gradeSlideInput(id) {
+      const el = document.getElementById('sq-' + id);
+      gradeSlide(id, el ? el.value : '');
+    }
+
+    function renderIntro() {
+      const full = DATA.selfIntro.map(l => l.hanzi).join(' ');
+      let html = '<div class="card">'
+        + '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">'
+        + '<h2 style="margin:0">自己紹介 音声読み上げ</h2>'
+        + '<div style="display:flex;gap:8px">'
+        + '<button class="btn btn-primary" onclick="speakZh(' + JSON.stringify(full) + ', 0.85)">🔊 全体をゆっくり読み上げ</button>'
+        + '<button class="btn" onclick="speakZh(' + JSON.stringify(full) + ', 1.05)">🔊 標準スピード</button>'
+        + '</div></div></div>';
+      DATA.selfIntro.forEach((l, i) => {
+        html += '<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">'
+          + '<div><div style="font-size:12px;color:#64748b">文 ' + (i + 1) + '</div>'
+          + '<div class="sc">' + esc(l.hanzi) + '</div>'
+          + '<div style="font-size:14px;color:#4f46e5;font-weight:600">' + esc(l.pinyin) + '</div>'
+          + '<div style="font-size:13px;color:#475569">' + esc(l.japanese) + '</div></div>'
+          + '<button class="btn" onclick="speakZh(' + JSON.stringify(l.hanzi) + ', 0.85)">🔊 この文を再生</button></div>';
+      });
+      return html;
+    }
+
+    function renderTasks() {
+      const tasks = filterByLesson(DATA.tasks);
+      let html = '';
+      tasks.forEach(t => {
+        html += '<div class="card">'
+          + '<div class="lesson-tag l' + t.lesson + '">第' + t.lesson + '課 タスク</div>'
+          + '<h3 style="margin:0 0 6px">' + esc(t.title) + '</h3>'
+          + '<p style="margin:0 0 12px;font-size:14px;color:#475569">' + esc(t.situation) + '</p>';
+        t.steps.forEach((s, idx) => {
+          html += '<div style="border-top:1px solid #e2e8f0;padding-top:12px;margin-top:12px">'
+            + '<strong>Step ' + (idx + 1) + ': ' + esc(s.label) + '</strong>'
+            + '<p style="margin:4px 0;font-size:14px">' + esc(s.question) + '</p>'
+            + '<input class="input" placeholder="' + esc(s.placeholder) + '" />'
+            + '<details style="margin-top:8px"><summary style="cursor:pointer;font-size:13px;color:#4f46e5;font-weight:600">解答例とピンインを見る</summary>'
+            + '<div style="margin-top:6px;background:#f8fafc;padding:10px;border-radius:8px">'
+            + '<div class="sc">' + esc(s.modelAnswer) + '</div>'
+            + '<div style="font-size:13px;color:#475569">' + esc(s.modelPinyin) + '</div>'
+            + '<button class="btn" style="margin-top:6px" onclick="speakZh(' + JSON.stringify(s.modelAnswer) + ')">🔊 模範解答を再生</button>'
+            + '</div></details></div>';
+        });
+        html += '</div>';
+      });
+      return html;
+    }
+
+    function render() {
+      const root = document.getElementById('viewRoot');
+      if (activeTab === 'notes') root.innerHTML = renderNotes();
+      else if (activeTab === 'vocab') { root.innerHTML = renderVocab(); if (vocabMode === 'pad') initPad(); }
+      else if (activeTab === 'slides') root.innerHTML = renderSlides();
+      else if (activeTab === 'intro') root.innerHTML = renderIntro();
+      else if (activeTab === 'tasks') root.innerHTML = renderTasks();
+      document.getElementById('statusText').textContent = '表示中: ' + (activeLesson === 'all' ? '第4〜6課すべて' : '第' + activeLesson + '課');
+    }
+
+    document.querySelectorAll('#mainNav button').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('#mainNav button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeTab = btn.dataset.tab;
+        render();
+      };
+    });
+    document.querySelectorAll('#lessonFilter button').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('#lessonFilter button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeLesson = btn.dataset.lesson;
+        render();
+      };
+    });
+    render();
+  </script>
+</body>
+</html>
