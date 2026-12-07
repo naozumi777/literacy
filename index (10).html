@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中国語 単語小テスト（第4課〜第7課）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #4f46e5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans JP", "Noto Sans", "Noto Sans SC", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .sc { font-family: "Noto Sans SC", "Noto Sans JP", sans-serif; }
+    .py { font-family: "Noto Sans", Arial, sans-serif; }
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { font-size: 17px; font-weight: 700; white-space: nowrap; }
+    .nav { display: flex; gap: 4px; overflow-x: auto; max-width: 100%; }
+    .nav button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 7px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .nav button.active { background: #eef2ff; color: var(--accent); }
+    .container { max-width: 1080px; margin: 20px auto; padding: 0 16px 56px; }
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: #f1f5f9; border-radius: 9px; }
+    .seg button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .seg button.active { background: #fff; color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .card-wide { max-width: 100%; padding: 0; overflow: hidden; }
+    .meta { font-size: 12px; font-weight: 600; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .prompt-big { font-size: 52px; font-weight: 700; text-align: center; margin: 16px 0 10px; }
+    .prompt-py { font-size: 40px; font-weight: 700; color: var(--accent); text-align: center; margin: 14px 0 10px; }
+    .prompt-jp { font-size: 28px; font-weight: 700; text-align: center; margin: 14px 0 10px; }
+    .center-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 10px 0 18px; }
+    .btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-ok { background: #059669; border-color: #059669; color: #fff; }
+    .btn-ng { background: #fff1f2; border-color: #fda4af; color: #9f1239; }
+    .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 12px; }
+    .choice-btn {
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 11px;
+      padding: 15px 16px;
+      font-size: 21px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+    .choice-btn.correct { background: #ecfdf5; border-color: #10b981; color: #064e3b; }
+    .choice-btn.wrong { background: #fff1f2; border-color: #f43f5e; color: #881337; }
+    .pad-stage { background: #f8fafc; border-radius: 12px; padding: 16px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }
+    .tianzige { position: relative; width: 152px; height: 152px; border: 2px solid #cbd5e1; border-radius: 10px; background: #fff; overflow: hidden; }
+    .tianzige.single { width: 220px; height: 220px; }
+    .tianzige canvas { width: 100%; height: 100%; touch-action: none; cursor: crosshair; position: relative; z-index: 2; }
+    .model-overlay {
+      position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center;
+      font-size: 110px; font-weight: 700; color: rgba(225, 29, 72, 0.45); pointer-events: none; line-height: 1;
+    }
+    .tianzige.single .model-overlay { font-size: 160px; }
+    .input { width: 100%; padding: 12px 14px; font-size: 16px; border: 1px solid #cbd5e1; border-radius: 10px; }
+    .feedback { margin-top: 16px; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--border); font-size: 14px; }
+    .feedback.ok { background: #ecfdf5; border-color: #a7f3d0; color: #064e3b; }
+    .feedback.ng { background: #fff1f2; border-color: #fecdd3; color: #881337; }
+    .notice { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-size: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 11px 14px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f8fafc; font-size: 12px; color: var(--muted); }
+    .table-wrap { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">中国語 単語小テスト</div>
+      <nav class="nav" id="mainNav">
+        <button class="active" data-view="hanzi-to-pinyin">漢字→ピンイン</button>
+        <button data-view="pinyin-to-hanzi">ピンイン→漢字</button>
+        <button data-view="jp-to-hanzi">日本語→漢字</button>
+        <button data-view="hanzi-to-jp">漢字→日本語</button>
+        <button data-view="list">単語一覧</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <div class="seg" id="lessonSeg">
+        <button data-lesson="4">第4課</button>
+        <button data-lesson="5">第5課</button>
+        <button data-lesson="6">第6課</button>
+        <button class="active" data-lesson="7">第7課</button>
+        <button data-lesson="all">すべて</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <div class="seg" id="sourceSeg">
+          <button class="active" data-source="all">全部</button>
+          <button data-source="new">新出語句</button>
+          <button data-source="task">タスク</button>
+        </div>
+        <button class="btn" id="shuffleBtn">シャッフル</button>
+        <select id="rateSel" class="btn" aria-label="読み上げ速度">
+          <option value="0.75">0.75x</option>
+          <option value="0.9" selected>0.9x</option>
+          <option value="1">1.0x</option>
+        </select>
+      </div>
+    </div>
+    <div id="app"></div>
+  </main>
+
+  <script>
+    const VOCAB = [{"id":"v4-1","lesson":4,"source":"new","hanzi":"家","pinyin":"jiā","japanese":"家、家族","speechText":"家","pinyinOptions":["jiǎ","qiā","jiā","jià"],"acceptedJp":["家","家族","家家族","いえ","かぞく"],"slots":[{"char":"家","writable":true}]},{"id":"v4-2","lesson":4,"source":"new","hanzi":"有","pinyin":"yǒu","japanese":"持っている、ある、いる","speechText":"有","pinyinOptions":["yǒu","yóu","yòu","yōu"],"acceptedJp":["持っている","ある","いる","持っているあるいる","もっている","もつ"],"slots":[{"char":"有","writable":true}]},{"id":"v4-3","lesson":4,"source":"new","hanzi":"没有","pinyin":"méiyǒu","japanese":"持っていない、ない、いない","speechText":"没有","pinyinOptions":["méiyǒu","méiyòu","mèiyǒu","měiyǒu"],"acceptedJp":["持っていない","ない","いない","持っていないないいない","もっていない"],"slots":[{"char":"没","writable":true},{"char":"有","writable":true}]},{"id":"v4-4","lesson":4,"source":"new","hanzi":"两","pinyin":"liǎng","japanese":"2（量詞の前で使う）","speechText":"两","pinyinOptions":["liǎng","liáng","liàng","niǎng"],"acceptedJp":["2(量詞の前で使う)","2","2量詞の前で使う","に","ふたつ"],"slots":[{"char":"两","writable":true}]},{"id":"v4-5","lesson":4,"source":"new","hanzi":"个","pinyin":"gè","japanese":"（助数詞）個、人","speechText":"个","pinyinOptions":["gè","gě","kè","gē"],"acceptedJp":["(助数詞)個","個","助数詞個","人","(助数詞)個人","個人","こ"],"slots":[{"char":"个","writable":true}]},{"id":"v4-6","lesson":4,"source":"new","hanzi":"口","pinyin":"kǒu","japanese":"（助数詞）人（家族の人数）","speechText":"口","pinyinOptions":["kǒu","kòu","gǒu","kōu"],"acceptedJp":["(助数詞)人(家族の人数)","人","助数詞人家族の人数","くち","にん"],"slots":[{"char":"口","writable":true}]},{"id":"v4-7","lesson":4,"source":"new","hanzi":"几","pinyin":"jǐ","japanese":"いくつ、何","speechText":"几","pinyinOptions":["jī","jǐ","qǐ","jí"],"acceptedJp":["いくつ","何","いくつ何","なん"],"slots":[{"char":"几","writable":true}]},{"id":"v4-8","lesson":4,"source":"new","hanzi":"爸爸","pinyin":"bàba","japanese":"お父さん、父","speechText":"爸爸","pinyinOptions":["pàba","bàba","bába","bǎba"],"acceptedJp":["お父さん","父","お父さん父","おとうさん","ちち","パパ"],"slots":[{"char":"爸","writable":true},{"char":"爸","writable":true}]},{"id":"v4-9","lesson":4,"source":"new","hanzi":"妈妈","pinyin":"māma","japanese":"お母さん、母","speechText":"妈妈","pinyinOptions":["máma","mǎma","màma","māma"],"acceptedJp":["お母さん","母","お母さん母","おかあさん","はは","ママ"],"slots":[{"char":"妈","writable":true},{"char":"妈","writable":true}]},{"id":"v4-10","lesson":4,"source":"new","hanzi":"岁","pinyin":"suì","japanese":"〜歳","speechText":"岁","pinyinOptions":["suǐ","shuì","suī","suì"],"acceptedJp":["歳","さい"],"slots":[{"char":"岁","writable":true}]},{"id":"v4-11","lesson":4,"source":"task","hanzi":"哥哥","pinyin":"gēge","japanese":"お兄さん、兄","speechText":"哥哥","pinyinOptions":["gěge","gége","gēge","kēge"],"acceptedJp":["お兄さん","兄","お兄さん兄","おにいさん","あに"],"slots":[{"char":"哥","writable":true},{"char":"哥","writable":true}]},{"id":"v4-12","lesson":4,"source":"task","hanzi":"姐姐","pinyin":"jiějie","japanese":"お姉さん、姉","speechText":"姐姐","pinyinOptions":["jiéjie","jièjie","qiějie","jiějie"],"acceptedJp":["お姉さん","姉","お姉さん姉","おねえさん","あね"],"slots":[{"char":"姐","writable":true},{"char":"姐","writable":true}]},{"id":"v4-13","lesson":4,"source":"task","hanzi":"妹妹","pinyin":"mèimei","japanese":"妹","speechText":"妹妹","pinyinOptions":["méimei","mēimei","měimei","mèimei"],"acceptedJp":["妹","いもうと"],"slots":[{"char":"妹","writable":true},{"char":"妹","writable":true}]},{"id":"v4-14","lesson":4,"source":"task","hanzi":"词典","pinyin":"cídiǎn","japanese":"辞書","speechText":"词典","pinyinOptions":["cídiǎn","cìdiǎn","chídiǎn","cídiàn"],"acceptedJp":["辞書","じしょ","じてん","辞典"],"slots":[{"char":"词","writable":true},{"char":"典","writable":true}]},{"id":"v5-1","lesson":5,"source":"new","hanzi":"现在","pinyin":"xiànzài","japanese":"今、現在","speechText":"现在","pinyinOptions":["xiànzài","xiánzài","xiànzhài","xiǎnzài"],"acceptedJp":["今","現在","今現在","いま","げんざい"],"slots":[{"char":"现","writable":true},{"char":"在","writable":true}]},{"id":"v5-2","lesson":5,"source":"new","hanzi":"点","pinyin":"diǎn","japanese":"〜時","speechText":"点","pinyinOptions":["diàn","diān","diǎn","tiǎn"],"acceptedJp":["時","じ"],"slots":[{"char":"点","writable":true}]},{"id":"v5-3","lesson":5,"source":"new","hanzi":"半","pinyin":"bàn","japanese":"半、30分","speechText":"半","pinyinOptions":["bàn","pàn","bǎn","bān"],"acceptedJp":["半","30分","半30分","はん","さんじゅっぷん"],"slots":[{"char":"半","writable":true}]},{"id":"v5-4","lesson":5,"source":"new","hanzi":"今天","pinyin":"jīntiān","japanese":"今日","speechText":"今天","pinyinOptions":["jīngtiān","jǐntiān","jīntiān","jìntiān"],"acceptedJp":["今日","きょう"],"slots":[{"char":"今","writable":true},{"char":"天","writable":true}]},{"id":"v5-5","lesson":5,"source":"new","hanzi":"明天","pinyin":"míngtiān","japanese":"明日","speechText":"明天","pinyinOptions":["mǐngtiān","mìngtiān","míntiān","míngtiān"],"acceptedJp":["明日","あした","あす"],"slots":[{"char":"明","writable":true},{"char":"天","writable":true}]},{"id":"v5-6","lesson":5,"source":"new","hanzi":"星期","pinyin":"xīngqī","japanese":"曜日、週","speechText":"星期","pinyinOptions":["xīnqī","xíngqī","xīngqī","xīngqí"],"acceptedJp":["曜日","週","曜日週","ようび","しゅう"],"slots":[{"char":"星","writable":true},{"char":"期","writable":true}]},{"id":"v5-7","lesson":5,"source":"new","hanzi":"在","pinyin":"zài","japanese":"〜で（場所）、〜にいる","speechText":"在","pinyinOptions":["zhài","cài","zǎi","zài"],"acceptedJp":["で(場所)","で","で場所","にいる","で(場所)にいる","でにいる","いる","ある"],"slots":[{"char":"在","writable":true}]},{"id":"v5-8","lesson":5,"source":"new","hanzi":"去","pinyin":"qù","japanese":"行く","speechText":"去","pinyinOptions":["jù","qù","qū","qǔ"],"acceptedJp":["行く","いく"],"slots":[{"char":"去","writable":true}]},{"id":"v5-9","lesson":5,"source":"new","hanzi":"图书馆","pinyin":"túshūguǎn","japanese":"図書館","speechText":"图书馆","pinyinOptions":["túshūguǎn","tǔshūguǎn","túshùguǎn","túsūguǎn"],"acceptedJp":["図書館","としょかん"],"slots":[{"char":"图","writable":true},{"char":"书","writable":true},{"char":"馆","writable":true}]},{"id":"v5-10","lesson":5,"source":"new","hanzi":"学习","pinyin":"xuéxí","japanese":"勉強する、学ぶ","speechText":"学习","pinyinOptions":["xuéxì","xuéshí","xuěxí","xuéxí"],"acceptedJp":["勉強する","学ぶ","勉強する学ぶ","べんきょうする","べんきょう","まなぶ"],"slots":[{"char":"学","writable":true},{"char":"习","writable":true}]},{"id":"v5-11","lesson":5,"source":"task","hanzi":"下午","pinyin":"xiàwǔ","japanese":"午後","speechText":"下午","pinyinOptions":["xiǎwǔ","xiáwǔ","xiàwù","xiàwǔ"],"acceptedJp":["午後","ごご"],"slots":[{"char":"下","writable":true},{"char":"午","writable":true}]},{"id":"v5-12","lesson":5,"source":"task","hanzi":"学校","pinyin":"xuéxiào","japanese":"学校","speechText":"学校","pinyinOptions":["xuéxiào","xuěxiào","xuéjiào","xuéxiǎo"],"acceptedJp":["学校","がっこう"],"slots":[{"char":"学","writable":true},{"char":"校","writable":true}]},{"id":"v5-13","lesson":5,"source":"task","hanzi":"上课","pinyin":"shàngkè","japanese":"授業を受ける、授業が始まる","speechText":"上课","pinyinOptions":["shàngkè","shǎngkè","sàngkè","shànggè"],"acceptedJp":["授業を受ける","授業が始まる","授業を受ける授業が始まる","じゅぎょうをうける","授業に出る"],"slots":[{"char":"上","writable":true},{"char":"课","writable":true}]},{"id":"v5-14","lesson":5,"source":"task","hanzi":"哪儿","pinyin":"nǎr","japanese":"どこ","speechText":"哪儿","pinyinOptions":["nǎr","nár","lǎr","nàr"],"acceptedJp":["どこ","どちら"],"slots":[{"char":"哪","writable":true},{"char":"儿","writable":true}]},{"id":"v6-1","lesson":6,"source":"new","hanzi":"想","pinyin":"xiǎng","japanese":"〜したい、〜と思う","speechText":"想","pinyinOptions":["xiǎn","xiǎng","xiáng","xiàng"],"acceptedJp":["したい","と思う","したいと思う","おもう","思う"],"slots":[{"char":"想","writable":true}]},{"id":"v6-2","lesson":6,"source":"new","hanzi":"要","pinyin":"yào","japanese":"〜が欲しい、〜するつもりだ","speechText":"要","pinyinOptions":["yào","yáo","yǎo","yāo"],"acceptedJp":["が欲しい","するつもりだ","が欲しいするつもりだ","ほしい","欲しい","いる"],"slots":[{"char":"要","writable":true}]},{"id":"v6-3","lesson":6,"source":"new","hanzi":"买","pinyin":"mǎi","japanese":"買う","speechText":"买","pinyinOptions":["māi","mǎi","mài","mái"],"acceptedJp":["買う","かう"],"slots":[{"char":"买","writable":true}]},{"id":"v6-4","lesson":6,"source":"new","hanzi":"多少钱","pinyin":"duōshao qián","japanese":"いくら（値段）","speechText":"多少钱","pinyinOptions":["duōshao qián","duōsao qián","duǒshao qián","duōshao qiǎn"],"acceptedJp":["いくら(値段)","いくら","いくら値段","なんえん"],"slots":[{"char":"多","writable":true},{"char":"少","writable":true},{"char":"钱","writable":true}]},{"id":"v6-5","lesson":6,"source":"new","hanzi":"块","pinyin":"kuài","japanese":"（助数詞）元（お金の単位）","speechText":"块","pinyinOptions":["kuài","kuǎi","guài","kài"],"acceptedJp":["(助数詞)元(お金の単位)","元","助数詞元お金の単位","げん"],"slots":[{"char":"块","writable":true}]},{"id":"v6-6","lesson":6,"source":"new","hanzi":"一共","pinyin":"yígòng","japanese":"全部で、合計で","speechText":"一共","pinyinOptions":["yígòng","yígǒng","yǐgòng","yíkòng"],"acceptedJp":["全部で","合計で","全部で合計で","ぜんぶで","ごうけいで","あわせて"],"slots":[{"char":"一","writable":true},{"char":"共","writable":true}]},{"id":"v6-7","lesson":6,"source":"new","hanzi":"喝","pinyin":"hē","japanese":"飲む","speechText":"喝","pinyinOptions":["hě","hé","hē","kē"],"acceptedJp":["飲む","のむ"],"slots":[{"char":"喝","writable":true}]},{"id":"v6-8","lesson":6,"source":"new","hanzi":"咖啡","pinyin":"kāfēi","japanese":"コーヒー","speechText":"咖啡","pinyinOptions":["kāfēi","kǎfēi","kāféi","gāfēi"],"acceptedJp":["コーヒー","珈琲","こーひー"],"slots":[{"char":"咖","writable":true},{"char":"啡","writable":true}]},{"id":"v6-9","lesson":6,"source":"new","hanzi":"会","pinyin":"huì","japanese":"〜できる（習得した技能）","speechText":"会","pinyinOptions":["huì","huí","huǐ","kuì"],"acceptedJp":["できる(習得した技能)","できる","できる習得した技能"],"slots":[{"char":"会","writable":true}]},{"id":"v6-10","lesson":6,"source":"new","hanzi":"能","pinyin":"néng","japanese":"〜できる（状況・条件）","speechText":"能","pinyinOptions":["něng","léng","nén","néng"],"acceptedJp":["できる(状況条件)","できる","できる状況条件"],"slots":[{"char":"能","writable":true}]},{"id":"v6-11","lesson":6,"source":"task","hanzi":"请问","pinyin":"qǐngwèn","japanese":"すみませんが、お尋ねします","speechText":"请问","pinyinOptions":["qǐngwěn","qǐngwèn","qǐnwèn","qíngwèn"],"acceptedJp":["すみませんが","お尋ねします","すみませんがお尋ねします","すみません","おたずねします"],"slots":[{"char":"请","writable":true},{"char":"问","writable":true}]},{"id":"v6-12","lesson":6,"source":"task","hanzi":"杯","pinyin":"bēi","japanese":"（助数詞）杯","speechText":"杯","pinyinOptions":["běi","pēi","bēi","bèi"],"acceptedJp":["(助数詞)杯","杯","助数詞杯","はい","コップ"],"slots":[{"char":"杯","writable":true}]},{"id":"v6-13","lesson":6,"source":"task","hanzi":"热","pinyin":"rè","japanese":"熱い、暑い、ホット","speechText":"热","pinyinOptions":["rè","ré","rě","lè"],"acceptedJp":["熱い","暑い","ホット","熱い暑いホット","あつい"],"slots":[{"char":"热","writable":true}]},{"id":"v6-14","lesson":6,"source":"task","hanzi":"茶","pinyin":"chá","japanese":"お茶、茶","speechText":"茶","pinyinOptions":["cá","chá","chà","chǎ"],"acceptedJp":["お茶","茶","お茶茶","おちゃ","ちゃ"],"slots":[{"char":"茶","writable":true}]},{"id":"v7-1","lesson":7,"source":"new","hanzi":"玩儿","pinyin":"wánr","japanese":"遊ぶ","speechText":"玩儿","pinyinOptions":["wánr","wànr","wángr","wǎnr"],"acceptedJp":["遊ぶ","あそぶ"],"slots":[{"char":"玩","writable":true},{"char":"儿","writable":true}]},{"id":"v7-2","lesson":7,"source":"new","hanzi":"了","pinyin":"le","japanese":"〜た","speechText":"了","pinyinOptions":["le","lè","lé","lē"],"acceptedJp":["た","した"],"slots":[{"char":"了","writable":true}]},{"id":"v7-3","lesson":7,"source":"new","hanzi":"熟人","pinyin":"shúrén","japanese":"知人、知り合い","speechText":"熟人","pinyinOptions":["shùrén","súrén","shúrén","shúréng"],"acceptedJp":["知人","知り合い","知人知り合い","ちじん","しりあい"],"slots":[{"char":"熟","writable":true},{"char":"人","writable":true}]},{"id":"v7-4","lesson":7,"source":"new","hanzi":"给","pinyin":"gěi","japanese":"与える、くれる","speechText":"给","pinyinOptions":["gěi","gēi","gèi","kěi"],"acceptedJp":["与える","くれる","与えるくれる","あたえる","あげる"],"slots":[{"char":"给","writable":true}]},{"id":"v7-5","lesson":7,"source":"new","hanzi":"张","pinyin":"zhāng","japanese":"（助数詞）枚","speechText":"张","pinyinOptions":["zhāng","zāng","zhān","zhǎng"],"acceptedJp":["(助数詞)枚","枚","助数詞枚","まい"],"slots":[{"char":"张","writable":true}]},{"id":"v7-6","lesson":7,"source":"new","hanzi":"戏","pinyin":"xì","japanese":"劇、芝居","speechText":"戏","pinyinOptions":["xī","qì","xì","xǐ"],"acceptedJp":["劇","芝居","劇芝居","げき","しばい"],"slots":[{"char":"戏","writable":true}]},{"id":"v7-7","lesson":7,"source":"new","hanzi":"票","pinyin":"piào","japanese":"チケット、入場券","speechText":"票","pinyinOptions":["piào","pào","biào","piǎo"],"acceptedJp":["チケット","入場券","チケット入場券","にゅうじょうけん","きっぷ","切符"],"slots":[{"char":"票","writable":true}]},{"id":"v7-8","lesson":7,"source":"new","hanzi":"新宿","pinyin":"Xīnsù","japanese":"新宿","speechText":"新宿","pinyinOptions":["Xīnsù","Xīngsù","Xīnshù","Xīnsǔ"],"acceptedJp":["新宿","しんじゅく"],"slots":[{"char":"新","writable":true},{"char":"宿","writable":true}]},{"id":"v7-9","lesson":7,"source":"new","hanzi":"场","pinyin":"chǎng","japanese":"（助数詞）回、ひと区切り","speechText":"场","pinyinOptions":["chǎng","chǎn","cháng","cǎng"],"acceptedJp":["(助数詞)回","回","助数詞回","ひと区切り","(助数詞)回ひと区切り","回ひと区切り","かい","一区切り","ひとくぎり"],"slots":[{"char":"场","writable":true}]},{"id":"v7-10","lesson":7,"source":"new","hanzi":"京剧","pinyin":"Jīngjù","japanese":"京劇","speechText":"京剧","pinyinOptions":["Jīnjù","Jīngjú","Jǐngjù","Jīngjù"],"acceptedJp":["京劇","きょうげき"],"slots":[{"char":"京","writable":true},{"char":"剧","writable":true}]},{"id":"v7-11","lesson":7,"source":"new","hanzi":"演出","pinyin":"yǎnchū","japanese":"公演、上演（する）","speechText":"演出","pinyinOptions":["yǎncū","yǎnchù","yǎnchū","yánchū"],"acceptedJp":["公演","上演(する)","上演","上演する","公演上演(する)","公演上演","こうえん","じょうえん","公演する"],"slots":[{"char":"演","writable":true},{"char":"出","writable":true}]},{"id":"v7-12","lesson":7,"source":"new","hanzi":"是〜的","pinyin":"shì〜de","japanese":"〜たのだ","speechText":"是、的","pinyinOptions":["shì〜de","sì〜de","shí〜de","shǐ〜de"],"acceptedJp":["たのだ","のだ"],"slots":[{"char":"是","writable":true},{"char":"〜","writable":false},{"char":"的","writable":true}]},{"id":"v7-13","lesson":7,"source":"new","hanzi":"学姐","pinyin":"xuéjiě","japanese":"（学校の女の）先輩","speechText":"学姐","pinyinOptions":["xuějiě","xuéjié","xuéjiě","xuéjiè"],"acceptedJp":["(学校の女の)先輩","先輩","学校の女の先輩","せんぱい","女の先輩"],"slots":[{"char":"学","writable":true},{"char":"姐","writable":true}]},{"id":"v7-14","lesson":7,"source":"new","hanzi":"怎么","pinyin":"zěnme","japanese":"どのように、どう","speechText":"怎么","pinyinOptions":["zènme","zěnme","zhěnme","zěngme"],"acceptedJp":["どのように","どう","どのようにどう","どうやって"],"slots":[{"char":"怎","writable":true},{"char":"么","writable":true}]},{"id":"v7-15","lesson":7,"source":"new","hanzi":"坐","pinyin":"zuò","japanese":"乗る、乗車する","speechText":"坐","pinyinOptions":["cuò","zhuò","zuò","zuǒ"],"acceptedJp":["乗る","乗車する","乗る乗車する","のる","じょうしゃする","乗車"],"slots":[{"char":"坐","writable":true}]},{"id":"v7-16","lesson":7,"source":"new","hanzi":"地铁","pinyin":"dìtiě","japanese":"地下鉄","speechText":"地铁","pinyinOptions":["dìtiē","dītiě","dìtiě","tìtiě"],"acceptedJp":["地下鉄","ちかてつ"],"slots":[{"char":"地","writable":true},{"char":"铁","writable":true}]},{"id":"v7-17","lesson":7,"source":"new","hanzi":"从〜","pinyin":"cóng","japanese":"〜から","speechText":"从","pinyinOptions":["zóng","chóng","cóng","cǒng"],"acceptedJp":["から"],"slots":[{"char":"从","writable":true},{"char":"〜","writable":false}]},{"id":"v7-18","lesson":7,"source":"new","hanzi":"到〜","pinyin":"dào","japanese":"〜まで","speechText":"到","pinyinOptions":["dǎo","tào","dāo","dào"],"acceptedJp":["まで"],"slots":[{"char":"到","writable":true},{"char":"〜","writable":false}]},{"id":"v7-19","lesson":7,"source":"new","hanzi":"用","pinyin":"yòng","japanese":"つかう、かかる","speechText":"用","pinyinOptions":["yóng","yōng","yòng","yǒng"],"acceptedJp":["つかう","かかる","つかうかかる","使う","掛かる"],"slots":[{"char":"用","writable":true}]},{"id":"v7-20","lesson":7,"source":"new","hanzi":"多长时间","pinyin":"duōcháng shíjiān","japanese":"どれぐらいの時間","speechText":"多长时间","pinyinOptions":["duōchǎng shíjiān","duōcáng shíjiān","duōcháng shíjiān","duōcháng síjiān"],"acceptedJp":["どれぐらいの時間","どれくらいの時間","どのくらいの時間","どのぐらいの時間"],"slots":[{"char":"多","writable":true},{"char":"长","writable":true},{"char":"时","writable":true},{"char":"间","writable":true}]},{"id":"v7-21","lesson":7,"source":"new","hanzi":"大概","pinyin":"dàgài","japanese":"だいたい","speechText":"大概","pinyinOptions":["dàkài","dágài","dàgài","dàgǎi"],"acceptedJp":["だいたい","大体","およそ"],"slots":[{"char":"大","writable":true},{"char":"概","writable":true}]},{"id":"v7-22","lesson":7,"source":"new","hanzi":"〜多","pinyin":"duō","japanese":"〜あまり","speechText":"多","pinyinOptions":["duǒ","tuō","duó","duō"],"acceptedJp":["あまり","余り"],"slots":[{"char":"〜","writable":false},{"char":"多","writable":true}]},{"id":"v7-23","lesson":7,"source":"new","hanzi":"小时","pinyin":"xiǎoshí","japanese":"時間、60分間","speechText":"小时","pinyinOptions":["xiǎoshí","xiǎoshì","xiàoshí","xiǎosí"],"acceptedJp":["時間","60分間","時間60分間","じかん","60分"],"slots":[{"char":"小","writable":true},{"char":"时","writable":true}]}];
+    let view = 'hanzi-to-pinyin';
+    let lesson = '7';
+    let source = 'all';
+    let shuffled = false;
+    let idx = 0;
+    let score = 0;
+    let answered = 0;
+    let selectedPy = null;
+    let showOverlay = false;
+    let jpStatus = null;
+    let jpDraft = '';
+    let voiceWarn = '';
+    let strokesByBox = {};
+    let undoStack = [];
+
+    function esc(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function normJp(s) {
+      return String(s || '').trim()
+        .replace(/[！-～]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
+        .replace(/[〜～~。、，．.,!?！？・／/\s　「」『』]/g, '')
+        .toLowerCase();
+    }
+
+    function getScoped() {
+      let list = VOCAB.filter(v => (lesson === 'all' || String(v.lesson) === lesson) && (source === 'all' || v.source === source));
+      if (shuffled) {
+        list = [...list].sort((a, b) => (a.id.charCodeAt(a.id.length - 1) * 31) % 17 - (b.id.charCodeAt(b.id.length - 1) * 31) % 17);
+      }
+      return list;
+    }
+
+    function pickZhVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const vs = window.speechSynthesis.getVoices();
+      return vs.find(v => v.lang.toLowerCase() === 'zh-cn')
+        || vs.find(v => v.lang.toLowerCase().startsWith('zh-hans'))
+        || vs.find(v => v.lang.toLowerCase().startsWith('cmn'))
+        || vs.find(v => v.lang.toLowerCase().startsWith('zh'))
+        || null;
+    }
+
+    function speakZh(text) {
+      voiceWarn = '';
+      if (!('speechSynthesis' in window)) {
+        voiceWarn = 'このブラウザは音声読み上げに対応していません。';
+        renderNotice();
+        return;
+      }
+      const go = () => {
+        const v = pickZhVoice();
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = v ? v.lang : 'zh-CN';
+        if (v) u.voice = v;
+        u.rate = Number(document.getElementById('rateSel').value || 0.9);
+        u.onerror = () => {
+          voiceWarn = '中国語音声を再生できませんでした。端末の設定で「中国語（簡体字）」音声を有効にしてください。';
+          renderNotice();
+        };
+        if (!v) {
+          voiceWarn = '端末に中国語音声パックが見つからない場合は、OS設定から「中国語（普通話）」音声を追加すると発音されます。';
+          renderNotice();
+        }
+        window.speechSynthesis.speak(u);
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+      };
+      if (window.speechSynthesis.getVoices().length === 0) {
+        window.speechSynthesis.addEventListener('voiceschanged', go, { once: true });
+        setTimeout(go, 350);
+      } else {
+        go();
+      }
+    }
+
+    function renderNotice() {
+      const el = document.getElementById('voiceNotice');
+      if (el) el.innerHTML = voiceWarn ? '<div class="notice">' + esc(voiceWarn) + '</div>' : '';
+    }
+
+    function resetQ() {
+      selectedPy = null;
+      showOverlay = false;
+      jpStatus = null;
+      jpDraft = '';
+      voiceWarn = '';
+      strokesByBox = {};
+      undoStack = [];
+    }
+
+    function drawBox(canvas, strokes) {
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      ctx.save();
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.2; ctx.setLineDash([5, 5]);
+      ctx.beginPath(); ctx.moveTo(w/2,0); ctx.lineTo(w/2,h); ctx.moveTo(0,h/2); ctx.lineTo(w,h/2); ctx.stroke();
+      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(w,h); ctx.moveTo(w,0); ctx.lineTo(0,h); ctx.stroke();
+      ctx.restore();
+      ctx.save();
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      (strokes || []).forEach(st => {
+        if (!st.length) return;
+        ctx.beginPath(); ctx.moveTo(st[0].x, st[0].y);
+        for (let i = 1; i < st.length; i++) ctx.lineTo(st[i].x, st[i].y);
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    function bindPads() {
+      document.querySelectorAll('canvas[data-slot]').forEach(canvas => {
+        const slot = canvas.dataset.slot;
+        drawBox(canvas, strokesByBox[slot] || []);
+        let drawing = false;
+        const pt = e => {
+          const r = canvas.getBoundingClientRect();
+          return { x: ((e.clientX - r.left) / r.width) * canvas.width, y: ((e.clientY - r.top) / r.height) * canvas.height };
+        };
+        canvas.onpointerdown = e => {
+          canvas.setPointerCapture(e.pointerId);
+          drawing = true;
+          if (!strokesByBox[slot]) strokesByBox[slot] = [];
+          strokesByBox[slot].push([pt(e)]);
+          undoStack.push(slot);
+          drawBox(canvas, strokesByBox[slot]);
+        };
+        canvas.onpointermove = e => {
+          if (!drawing) return;
+          const list = strokesByBox[slot];
+          list[list.length - 1].push(pt(e));
+          drawBox(canvas, list);
+        };
+        canvas.onpointerup = () => { drawing = false; };
+      });
+    }
+
+    window.undoPad = () => {
+      const slot = undoStack.pop();
+      if (slot === undefined) return;
+      (strokesByBox[slot] || []).pop();
+      const c = document.querySelector('canvas[data-slot="' + slot + '"]');
+      if (c) drawBox(c, strokesByBox[slot]);
+    };
+    window.clearPads = () => {
+      strokesByBox = {}; undoStack = [];
+      document.querySelectorAll('canvas[data-slot]').forEach(c => drawBox(c, []));
+    };
+    window.revealPad = () => { showOverlay = true; render(); };
+    window.ratePad = ok => { answered++; if (ok) score++; nextQ(); };
+    window.pickPy = opt => {
+      if (selectedPy !== null) return;
+      const item = getScoped()[idx];
+      selectedPy = opt;
+      answered++;
+      if (opt === item.pinyin) score++;
+      render();
+    };
+    window.checkJp = () => {
+      const item = getScoped()[idx];
+      const val = document.getElementById('jpInput').value;
+      jpDraft = val;
+      const n = normJp(val);
+      if (!n) return;
+      const ok = item.acceptedJp.includes(n);
+      jpStatus = ok ? 'ok' : 'ng';
+      answered++;
+      if (ok) score++;
+      render();
+    };
+    window.overrideJp = () => {
+      if (jpStatus === 'ng') { jpStatus = 'ok'; score++; render(); }
+    };
+    window.nextQ = () => { idx++; resetQ(); render(); };
+    window.restart = () => { idx = 0; score = 0; answered = 0; resetQ(); render(); };
+    window.speakZh = speakZh;
+
+    function render() {
+      const root = document.getElementById('app');
+      const list = getScoped();
+
+      if (view === 'list') {
+        let rows = list.map(v =>
+          '<tr>'
+          + '<td>第' + v.lesson + '課 · ' + (v.source === 'new' ? '新出' : 'タスク') + '</td>'
+          + '<td class="sc" style="font-size:19px;font-weight:700">' + esc(v.hanzi) + '</td>'
+          + '<td class="py" style="color:#4f46e5;font-weight:600;font-size:16px">' + esc(v.pinyin) + '</td>'
+          + '<td>' + esc(v.japanese) + '</td>'
+          + '<td><button class="btn" onclick="speakZh(' + JSON.stringify(v.speechText) + ')">🔊</button></td>'
+          + '</tr>'
+        ).join('');
+        root.innerHTML = '<div id="voiceNotice"></div><div class="card card-wide table-wrap"><table><thead><tr><th>課・区分</th><th>漢字</th><th>ピンイン</th><th>日本語訳</th><th>音声</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+        renderNotice();
+        return;
+      }
+
+      if (!list.length) {
+        root.innerHTML = '<div class="card" style="text-align:center">この条件に一致する単語がありません。</div>';
+        return;
+      }
+
+      if (idx >= list.length) {
+        const pct = Math.round((score / list.length) * 100);
+        root.innerHTML = '<div class="card" style="text-align:center">'
+          + '<div style="font-size:13px;color:#059669;font-weight:700">小テスト完了</div>'
+          + '<h2 style="font-size:28px;margin:8px 0">' + score + ' / ' + list.length + ' 問 正解 (' + pct + '%)</h2>'
+          + '<button class="btn btn-primary" onclick="restart()">もう一回解く</button></div>';
+        return;
+      }
+
+      const item = list[idx];
+      let body = '<div class="meta"><span>第' + item.lesson + '課 · ' + (item.source === 'new' ? '新出語句' : 'タスク単語') + ' · 第 ' + (idx + 1) + ' 問 / ' + list.length + '</span><span>正答 ' + score + ' / ' + answered + '</span></div>';
+
+      if (view === 'hanzi-to-pinyin') {
+        body += '<div class="sc prompt-big">' + esc(item.hanzi) + '</div>'
+          + '<div class="center-row"><button class="btn" onclick="speakZh(' + JSON.stringify(item.speechText) + ')">🔊 発音を聴く</button></div>'
+          + '<div class="choices">'
+          + item.pinyinOptions.map((o, i) => {
+              let cls = 'choice-btn py';
+              if (selectedPy !== null) {
+                if (o === item.pinyin) cls += ' correct';
+                else if (o === selectedPy) cls += ' wrong';
+              }
+              return '<button class="' + cls + '" onclick="pickPy(' + JSON.stringify(o) + ')">' + (i + 1) + '. ' + esc(o) + '</button>';
+            }).join('')
+          + '</div>';
+        if (selectedPy !== null) {
+          const ok = selectedPy === item.pinyin;
+          body += '<div class="feedback ' + (ok ? 'ok' : 'ng') + '">'
+            + '<strong>' + (ok ? '正解！' : '不正解（正解: ' + esc(item.pinyin) + '）') + '</strong> · ' + esc(item.japanese)
+            + '<div style="margin-top:10px"><button class="btn btn-primary" onclick="nextQ()">次の問題へ →</button></div></div>';
+        }
+      } else if (view === 'pinyin-to-hanzi' || view === 'jp-to-hanzi') {
+        const writableCount = item.slots.filter(s => s.writable).length;
+        if (view === 'pinyin-to-hanzi') {
+          body += '<div class="py prompt-py">' + esc(item.pinyin) + '</div>'
+            + '<div class="center-row"><button class="btn btn-primary" onclick="speakZh(' + JSON.stringify(item.speechText) + ')">🔊 ピンインを読み上げ</button></div>';
+        } else {
+          body += '<div class="prompt-jp">' + esc(item.japanese) + '</div>'
+            + '<div class="center-row"><button class="btn" onclick="speakZh(' + JSON.stringify(item.speechText) + ')">🔊 発音ヒント</button></div>';
+        }
+        body += '<div class="pad-stage">'
+          + item.slots.map((s, i) => s.writable
+              ? '<div class="tianzige ' + (writableCount === 1 ? 'single' : '') + '"><canvas data-slot="' + i + '" width="220" height="220"></canvas>' + (showOverlay ? '<div class="model-overlay sc">' + esc(s.char) + '</div>' : '') + '</div>'
+              : '<div class="sc" style="font-size:32px;color:#94a3b8;font-weight:700">' + esc(s.char) + '</div>'
+            ).join('')
+          + '</div>'
+          + '<div class="center-row" style="margin-top:12px">'
+          + '<button class="btn" onclick="undoPad()">1画戻す</button>'
+          + '<button class="btn" onclick="clearPads()">全部消す</button>'
+          + (!showOverlay ? '<button class="btn btn-primary" onclick="revealPad()">答え合わせ（お手本を重ねる）</button>' : '')
+          + '</div>';
+        if (showOverlay) {
+          body += '<div class="feedback">'
+            + '<div style="margin-bottom:10px"><span class="sc" style="font-size:26px;font-weight:700">' + esc(item.hanzi) + '</span> <span class="py" style="color:#4f46e5;font-weight:600;margin-left:8px">' + esc(item.pinyin) + '</span> <span style="margin-left:8px;color:#475569">' + esc(item.japanese) + '</span></div>'
+            + '<div style="display:flex;gap:8px;flex-wrap:wrap">'
+            + '<button class="btn btn-ok" onclick="ratePad(true)">かけた（正解）</button>'
+            + '<button class="btn btn-ng" onclick="ratePad(false)">もう一回（要復習）</button>'
+            + '<button class="btn" onclick="speakZh(' + JSON.stringify(item.speechText) + ')">🔊 発音</button>'
+            + '</div></div>';
+        }
+      } else if (view === 'hanzi-to-jp') {
+        body += '<div class="sc prompt-big">' + esc(item.hanzi) + '</div>'
+          + '<div class="center-row"><button class="btn" onclick="speakZh(' + JSON.stringify(item.speechText) + ')">🔊 発音を聴く</button></div>'
+          + '<form onsubmit="event.preventDefault();' + (jpStatus ? 'nextQ()' : 'checkJp()') + '">'
+          + '<input id="jpInput" class="input" value="' + esc(jpDraft) + '" placeholder="日本語訳を手打ちで入力..." ' + (jpStatus ? 'disabled' : '') + ' />'
+          + (!jpStatus ? '<div style="margin-top:10px"><button class="btn btn-primary" type="submit">答え合わせ</button></div>' : '')
+          + '</form>';
+        if (jpStatus) {
+          body += '<div class="feedback ' + jpStatus + '">'
+            + '<strong>' + (jpStatus === 'ok' ? '正解！' : '不正解') + '</strong> · 教科書の訳: <strong>' + esc(item.japanese) + '</strong> <span class="py">(' + esc(item.pinyin) + ')</span>'
+            + '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">'
+            + (jpStatus === 'ng' ? '<button class="btn" onclick="overrideJp()">意味が合っているので正解にする</button>' : '')
+            + '<button class="btn btn-primary" onclick="nextQ()">次の問題へ →</button></div></div>';
+        }
+      }
+
+      root.innerHTML = '<div class="card">' + body + '<div id="voiceNotice"></div></div>';
+      renderNotice();
+      if (view === 'pinyin-to-hanzi' || view === 'jp-to-hanzi') bindPads();
+    }
+
+    document.querySelectorAll('#mainNav button').forEach(b => b.onclick = () => {
+      document.querySelectorAll('#mainNav button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); view = b.dataset.view; idx = 0; score = 0; answered = 0; resetQ(); render();
+    });
+    document.querySelectorAll('#lessonSeg button').forEach(b => b.onclick = () => {
+      document.querySelectorAll('#lessonSeg button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); lesson = b.dataset.lesson; idx = 0; score = 0; answered = 0; resetQ(); render();
+    });
+    document.querySelectorAll('#sourceSeg button').forEach(b => b.onclick = () => {
+      document.querySelectorAll('#sourceSeg button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); source = b.dataset.source; idx = 0; score = 0; answered = 0; resetQ(); render();
+    });
+    document.getElementById('shuffleBtn').onclick = () => {
+      shuffled = !shuffled;
+      document.getElementById('shuffleBtn').className = shuffled ? 'btn btn-primary' : 'btn';
+      idx = 0; score = 0; answered = 0; resetQ(); render();
+    };
+    render();
+  </script>
+</body>
+</html>
